@@ -6,6 +6,8 @@ words were introduced together with gestures. This code relates their
 eye-tracking behaviour around those gestures to whether they later recalled the
 words, through group statistics and predictive models (tree-based ML, LSTM, GRU).
 
+**Thesis:** [full text (KU Leuven repository)](https://repository.teneo.libis.be/delivery/DeliveryManagerServlet?dps_pid=IE98668054)
+
 ## Setup
 
 ```bash
