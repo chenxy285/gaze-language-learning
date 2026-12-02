@@ -1,8 +1,12 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 from pathlib import Path
 import pandas as pd
 
 excel_folder = Path(
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/data/Raw data final - gaze/Data export - Masterproef_Logopedie"
+    THESIS_DIR + "/data/Raw data final - gaze/Data export - Masterproef_Logopedie"
 )
 
 parquet_folder = excel_folder / "parquet_export"

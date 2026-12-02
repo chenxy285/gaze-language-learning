@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import pandas as pd
 import os
 import glob
@@ -164,17 +168,17 @@ def main():
     # 路径
     # ===============================
     group_folder = (
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/'
+        THESIS_DIR + '/'
         'thesis_codes/outputs/data_analysis/recallability_groups_idt/'
     )
 
     ccf_folder = (
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/'
+        THESIS_DIR + '/'
         'thesis_codes/outputs/time_series_analysis/ccf_results_idt/'
     )
 
     output_base_folder = (
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/'
+        THESIS_DIR + '/'
         'thesis_codes/outputs/time_series_analysis/ccf_by_group_idt/'
     )
 

@@ -3,7 +3,7 @@
 # import os
 #
 # # ----- 1. Import Learning Data & Prepare Scores -------
-# df_learn = pd.read_excel('/Users/chenxinyu/Documents/Leuven/MAI/thesis/data/learning_data.xlsx',
+# df_learn = pd.read_excel(THESIS_DIR + '/data/learning_data.xlsx',
 #                          sheet_name='Combined Eyetracking')
 #
 # df_learn.rename(columns={'Datum':'Recording_date', 'Verhaal':'Story', 'Conditie':'Condition',
@@ -25,7 +25,7 @@
 # identifiers = ['Participant', 'Condition', 'Story', 'Recording_date']
 #
 # # --- 2. Combine and Clean Recording Files ---
-# record_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/eye_gaze/cleaned'
+# record_folder = OUTPUTS_DIR + '/eye_gaze/cleaned'
 # all_files = glob.glob(os.path.join(record_folder, "*.parquet"))
 #
 # li = []
@@ -82,10 +82,14 @@
 # print(df_final.columns)
 # print(df_final.head())
 #
-# df_final.to_csv('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/eye_gaze/'
+# df_final.to_csv(OUTPUTS_DIR + '/eye_gaze/'
 #                 'recordings_with_scores.csv', index=False)
 
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 from pathlib import Path
 import pandas as pd
 
@@ -94,7 +98,7 @@ import pandas as pd
 # =========================
 
 IDT_FOLDER = Path(
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/gaze_learn_processing/gaze_idt"
 )
 
@@ -161,7 +165,7 @@ from pathlib import Path
 import pandas as pd
 
 TOBII_FOLDER = Path(
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/gaze_learn_processing/gaze_cleaned"
 )
 

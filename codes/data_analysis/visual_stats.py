@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import seaborn as sns
@@ -134,7 +138,7 @@ def generate_robust_boxplots(report_path, input_base, output_dir):
 
 
 if __name__ == '__main__':
-    REPORT = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_statistical_report.csv'
-    INPUT_BASE = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_by_group/'
-    OUTPUT_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/visual/stats_test_plots/'
+    REPORT = OUTPUTS_DIR + '/data_analysis/features_statistical_report.csv'
+    INPUT_BASE = OUTPUTS_DIR + '/data_analysis/features_by_group/'
+    OUTPUT_DIR = OUTPUTS_DIR + '/data_analysis/visual/stats_test_plots/'
     generate_robust_boxplots(REPORT, INPUT_BASE, OUTPUT_DIR)

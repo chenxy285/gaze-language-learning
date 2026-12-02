@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import pandas as pd
 import os
 import re
@@ -7,9 +11,9 @@ from pathlib import Path
 # ==========================================
 # 1. 路径配置 (请修改为你的实际路径)
 # ==========================================
-SAPIENS_ROOT = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/sapiens/output/pose/sapiens_0.3b')
-TS_MAPPING_OUTPUT_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/time_series_analysis/sequences/'
-RAW_PATH = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/recordings_with_scores.parquet'
+SAPIENS_ROOT = Path(THESIS_DIR + '/sapiens/output/pose/sapiens_0.3b')
+TS_MAPPING_OUTPUT_DIR = OUTPUTS_DIR + '/time_series_analysis/sequences/'
+RAW_PATH = OUTPUTS_DIR + '/gaze_learn_processing/recordings_with_scores.parquet'
 
 
 def simple_print_check():

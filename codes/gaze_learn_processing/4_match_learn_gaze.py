@@ -1,10 +1,14 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import pandas as pd
 import glob
 import os
 import re
 
 # ----- 1. Import Learning Data & Prepare Scores -------
-df_learn = pd.read_excel('/Users/chenxinyu/Documents/Leuven/MAI/thesis/data/learning_data.xlsx',
+df_learn = pd.read_excel(THESIS_DIR + '/data/learning_data.xlsx',
                          sheet_name='Combined Eyetracking')
 
 df_learn.rename(columns={'Datum':'Recording_date', 'Verhaal':'Story', 'Conditie':'Condition',
@@ -27,7 +31,7 @@ score2_cols += [c for c in df_learn.columns if 'total' in c.lower() and '2' in c
 identifiers = ['Participant', 'Condition', 'Story']
 
 # --- 2. Combine and Clean Recording Files ---
-record_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/gaze_cleaned'
+record_folder = OUTPUTS_DIR + '/gaze_learn_processing/gaze_cleaned'
 all_files = glob.glob(os.path.join(record_folder, "*.parquet"))
 
 li = []
@@ -128,7 +132,7 @@ print(f"最终成功匹配 Score 并保留的文件数: {matched_files_count} �
 print(f"成功匹配的唯一实验单元 (Participant + Condition + Story): {unique_exp_units_3d}")
 print(f"成功匹配的唯一参与者数量 (Participant): {unique_participants}")
 
-df_final.to_parquet('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/'
+df_final.to_parquet(OUTPUTS_DIR + '/gaze_learn_processing/'
                 'recordings_with_scores.parquet')
 
 
@@ -161,7 +165,7 @@ test_case = df_final[df_final['Participant'] == sample_p][['Session_order',
                                                            'Story',
                                                            'Recording_date']
                                                           + score_cols].drop_duplicates()
-test_case.to_csv('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/'
+test_case.to_csv(OUTPUTS_DIR + '/gaze_learn_processing/'
                  'test_case.csv',index=False)
 print('Test case saved at: outputs/gaze_learn_processing/test_case.csv')
 

@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -549,8 +553,8 @@ def plot_score_summary_words(df, story_name, word_cols, output_dir):
     plt.close()
 
 if __name__ == "__main__":
-    output_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/visual/general'
-    data_path = ('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/features/'
+    output_folder = OUTPUTS_DIR + '/data_analysis/visual/general'
+    data_path = (OUTPUTS_DIR + '/gaze_learn_processing/features/'
                  'features_matched.csv')
 
     if os.path.exists(data_path):

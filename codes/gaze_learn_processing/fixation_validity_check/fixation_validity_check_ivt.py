@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 from pathlib import Path
 
 import pandas as pd
@@ -9,11 +13,11 @@ import pymovements as pm
 # =====================================================
 
 GAZE_FOLDER = Path(
-    "/outputs/gaze_learn_processing/gaze_cleaned"
+    OUTPUTS_DIR + "/gaze_learn_processing/gaze_cleaned"
 )
 
 OUTPUT_CSV = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/gaze_learn_processing/"
     "tobii_vs_pymovements_comparison.csv"
 )

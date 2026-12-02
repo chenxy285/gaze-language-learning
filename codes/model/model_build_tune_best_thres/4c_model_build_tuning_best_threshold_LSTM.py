@@ -23,6 +23,10 @@
 # ============================================================
 
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import os
 import random
 import warnings
@@ -79,7 +83,7 @@ LEARNING_RATE = 0.001
 # ============================================================
 
 BASE_OUT_DIR = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/model/results/ccf_feature_haar/dl_full/"
+    OUTPUTS_DIR + "/model/results/ccf_feature_haar/dl_full/"
     "model_build_lstm"
 )
 
@@ -99,7 +103,7 @@ os.makedirs(
 # ============================================================
 
 PATH_DATA = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model/"
     "data_prep_lstm/"
     "ccf_feature_haar/"
@@ -896,7 +900,7 @@ MODEL_CONFIGS = {
 # ============================================================
 
 SPLIT_PATH = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model/participant_split_buf"
     f"{BUFFER_S}.csv"
 )

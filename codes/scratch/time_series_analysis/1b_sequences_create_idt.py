@@ -8,9 +8,9 @@
 # # ==========================================
 # # 1. 路径与全局配置
 # # ==========================================
-# FIX_LOC_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/fix_locations/'
-# SAPIENS_ROOT = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/sapiens/output/pose/sapiens_0.3b')
-# TS_MAPPING_OUTPUT_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/time_series_analysis/sequences/'
+# FIX_LOC_DIR = OUTPUTS_DIR + '/gaze_learn_processing/fix_locations/'
+# SAPIENS_ROOT = Path(THESIS_DIR + '/sapiens/output/pose/sapiens_0.3b')
+# TS_MAPPING_OUTPUT_DIR = OUTPUTS_DIR + '/time_series_analysis/sequences/'
 #
 # FPS = 29.97002997002997
 # FRAME_STRIDE = 1
@@ -37,7 +37,7 @@
 #     os.makedirs(TS_MAPPING_OUTPUT_DIR, exist_ok=True)
 #     fix_files = glob.glob(os.path.join(FIX_LOC_DIR, "fix_locations_buffer_*.csv"))
 #
-#     raw_path = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/recordings_with_scores.parquet'
+#     raw_path = OUTPUTS_DIR + '/gaze_learn_processing/recordings_with_scores.parquet'
 #     df_raw = pd.read_parquet(raw_path, columns=['File_name', 'Video_Start_TS']).drop_duplicates()
 #     v_start_map = df_raw.set_index('File_name')['Video_Start_TS'].to_dict()
 #
@@ -110,6 +110,10 @@
 # if __name__ == '__main__':
 #     main()
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -120,10 +124,10 @@ from pathlib import Path
 # ==========================================
 # 1. 路径与全局配置
 # ==========================================
-FIX_LOC_DIR = '/outputs/gaze_learn_processing/fix_locations_idt/'
-SAPIENS_ROOT = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/sapiens/output/pose/sapiens_0.3b')
-TS_MAPPING_OUTPUT_DIR = '/outputs/time_series_analysis/sequences_idt/'
-RAW_PATH = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
+FIX_LOC_DIR = OUTPUTS_DIR + '/gaze_learn_processing/fix_locations_idt/'
+SAPIENS_ROOT = Path(THESIS_DIR + '/sapiens/output/pose/sapiens_0.3b')
+TS_MAPPING_OUTPUT_DIR = OUTPUTS_DIR + '/time_series_analysis/sequences_idt/'
+RAW_PATH = OUTPUTS_DIR + '/gaze_learn_processing/recordings_with_scores_idt.parquet'
 
 FPS = 29.97002997002997
 FRAME_STRIDE = 1

@@ -2,6 +2,10 @@
 # features around gesture timings.
 # The outputs are saved at: outputs/data_analysis/features_by_group
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import os
 import glob
@@ -88,16 +92,16 @@ def analyze_recallability_features_universal(group_file_path, df_features, featu
 
 def main():
     # 1. 路径配置
-    group_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/recallability_groups/'
-    output_base_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_by_group/'
+    group_folder = OUTPUTS_DIR + '/data_analysis/recallability_groups/'
+    output_base_folder = OUTPUTS_DIR + '/data_analysis/features_by_group/'
 
     # 加载全视频特征表 (固定的)
     df_features_full = pd.read_csv(
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/features/features_matched.csv')
+        OUTPUTS_DIR + '/gaze_learn_processing/features/features_matched.csv')
 
     # 获取所有不同 buffer 的手势特征文件
     gesture_feat_files = glob.glob(
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/features/gesture_features_matched_*.csv')
+        OUTPUTS_DIR + '/gaze_learn_processing/features/gesture_features_matched_*.csv')
 
     # 获取所有分组标准文件
     all_group_files = glob.glob(os.path.join(group_folder, "group_by_*.csv"))

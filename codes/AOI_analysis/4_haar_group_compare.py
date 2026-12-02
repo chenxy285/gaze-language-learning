@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -126,9 +130,9 @@ def run_aoi_stats(file_path):
 
 def main():
     # 输入路径：上一个脚本生成的 haar_by_group 文件夹
-    input_base = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/haar_by_group/'
+    input_base = OUTPUTS_DIR + '/AOI_analysis/haar_by_group/'
     # 输出路径
-    output_path = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/haar_statistical_report.csv'
+    output_path = OUTPUTS_DIR + '/AOI_analysis/haar_statistical_report.csv'
 
     # 递归查找所有 compare_aoi_*.csv
     all_files = glob.glob(os.path.join(input_base, "**", "compare_aoi_*.csv"), recursive=True)

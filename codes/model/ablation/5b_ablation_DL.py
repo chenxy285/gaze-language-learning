@@ -14,6 +14,10 @@
 # full-model configuration saved by the corresponding model script.
 # ============================================================
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import os
 import random
 import warnings
@@ -38,7 +42,7 @@ LEARNING_RATE = 0.001
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 ROOT = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model"
 )
 DATA_PATH = os.path.join(
@@ -208,7 +212,7 @@ def feature_group(feature_name):
 
 def load_best_config(model_type):
     model_dir = os.path.join(
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/model/results/ccf_feature_haar/dl_full',
+        OUTPUTS_DIR + '/model/results/ccf_feature_haar/dl_full',
         "model_build_lstm" if model_type == "LSTM" else "model_build_gru",
         f"buf{BUFFER_S}_tuning",
     )

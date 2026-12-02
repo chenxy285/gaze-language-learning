@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -104,7 +108,7 @@ def features_extract(df):
 
 
 def main():
-    input_path = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/recordings_with_scores.parquet'
+    input_path = OUTPUTS_DIR + '/gaze_learn_processing/recordings_with_scores.parquet'
     df_all = pd.read_parquet(input_path)
 
     BUFFER_S = 0.5
@@ -218,7 +222,7 @@ def main():
             print(f"Progress: {i + 1}/{len(unique_files)} processed.")
 
     # 保存
-    output_base = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/features/'
+    output_base = OUTPUTS_DIR + '/gaze_learn_processing/features/'
     pd.DataFrame(full_video_results).to_csv(f'{output_base}features_matched.csv', index=False)
     pd.DataFrame(gesture_window_results).to_csv(f'{output_base}gesture_features_matched_{BUFFER_S}.csv',
                                                 index=False)

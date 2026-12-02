@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -8,9 +12,9 @@ from scipy import signal, stats
 # 1. 路径配置
 # ==========================================
 # 指向你刚才生成的包含全量序列的 CSV 文件夹
-INPUT_DIR = '/outputs/time_series_analysis/sequences_idt/'
+INPUT_DIR = OUTPUTS_DIR + '/time_series_analysis/sequences_idt/'
 # 输出统计结果的文件夹
-OUTPUT_DIR = '/outputs/time_series_analysis/ccf_results_idt/'
+OUTPUT_DIR = OUTPUTS_DIR + '/time_series_analysis/ccf_results_idt/'
 FPS = 29.97002997002997
 
 

@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import pandas as pd
 import glob
 import os
@@ -9,7 +13,7 @@ import re
 # =====================================================
 
 df_learn = pd.read_excel(
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "data/learning_data.xlsx",
     sheet_name="Combined Eyetracking"
 )
@@ -94,7 +98,7 @@ identifiers = [
 # =====================================================
 
 record_folder = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/gaze_learn_processing/"
     "gaze_idt"
 )
@@ -440,7 +444,7 @@ else:
 # =====================================================
 
 output_path = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/gaze_learn_processing/"
     "recordings_with_scores_idt.parquet"
 )

@@ -4,6 +4,10 @@
 # particiapant - video mapping
 # recoding intervals of Tobii
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 from pathlib import Path
 import pandas as pd
 import glob
@@ -11,7 +15,7 @@ import os
 
 # 1. check unique cases in recording files ----------------------------------------------
 
-gaze_data_folder = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/gaze_cleaned')
+gaze_data_folder = Path(OUTPUTS_DIR + '/gaze_learn_processing/gaze_cleaned')
 gaze_files = sorted(gaze_data_folder.rglob("*.parquet"))
 
 print(f"Checking folder，found {len(gaze_files)} parquet files...")
@@ -57,14 +61,14 @@ df_unique['Story'] = df_unique['Story'].str.lower()
 df_unique['Recording_date'] = pd.to_datetime(df_unique['Recording_date']).dt.strftime('%Y-%m-%d')
 
 # --- 保存原始 recording_unique.csv ---
-df_unique.to_csv('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/data_check/'
+df_unique.to_csv(OUTPUTS_DIR + '/gaze_learn_processing/data_check/'
                  'recording_unique.csv', index=False)
 
 
 # 2. Match with Learning Data -----------------------------------------------------------
 
 # import learning data
-df_learn = pd.read_excel('/Users/chenxinyu/Documents/Leuven/MAI/thesis/data/learning_data.xlsx',
+df_learn = pd.read_excel(THESIS_DIR + '/data/learning_data.xlsx',
                          sheet_name='Combined Eyetracking')
 
 df_learn.rename(columns={'Datum':'Recording_date',
@@ -90,7 +94,7 @@ df_merged = pd.merge(df_learn, df_unique,
 df_matched = df_merged[df_merged['_merge'] == 'both'].copy()
 
 # 保存原始名称的 learn_record_match.csv
-df_merged.to_csv('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/data_check/'
+df_merged.to_csv(OUTPUTS_DIR + '/gaze_learn_processing/data_check/'
                  'learn_record_match.csv', index=False)
 
 
@@ -106,7 +110,7 @@ story_summary = df_matched.groupby(['Story', 'Condition'])['Participant'].agg(
 
 print("\n--- Summary by Story + Condition (Matched) ---")
 print(story_summary)
-story_summary.to_csv('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/data_check/'
+story_summary.to_csv(OUTPUTS_DIR + '/gaze_learn_processing/data_check/'
                      'video_participant_numbers.csv', index=False)
 
 # --- 统计 B: participant_video_numbers.csv (只针对匹配成功的) ---
@@ -120,7 +124,7 @@ participant_summary = df_matched.groupby('Participant')['Story_Cond_Pair'].agg(
 
 print("\n--- Summary by Participant (Matched) ---")
 print(participant_summary)
-participant_summary.to_csv('/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/data_check/'
+participant_summary.to_csv(OUTPUTS_DIR + '/gaze_learn_processing/data_check/'
                            'participant_video_numbers.csv', index=False)
 
 print('-'*50)
@@ -132,7 +136,7 @@ print("✅ 所有文件已保存。统计结果仅包含成功匹配的数据。
 
 print ('-'*50)
 
-original_data_folder = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/data/Raw data final - gaze/Data export - Masterproef_Logopedie')
+original_data_folder = Path(THESIS_DIR + '/data/Raw data final - gaze/Data export - Masterproef_Logopedie')
 # 指向你清洗后的数据文件夹
 all_files = sorted(glob.glob(os.path.join(original_data_folder, "*.xlsx")))
 

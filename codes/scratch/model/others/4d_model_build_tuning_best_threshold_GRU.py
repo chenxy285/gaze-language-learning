@@ -24,6 +24,10 @@
 # ============================================================
 
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import os
 import random
 import warnings
@@ -79,7 +83,7 @@ LEARNING_RATE = 0.001
 # ============================================================
 
 BASE_OUT_DIR = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/"
+    THESIS_DIR + "/thesis_codes/"
     "outputs/model/results/ccf_feature_haar/"
     "model_build_gru"
 )
@@ -100,7 +104,7 @@ os.makedirs(
 # ============================================================
 
 PATH_DATA = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model/"
     "data_prep_lstm/"
     "ccf_feature_haar/"

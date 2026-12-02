@@ -1,6 +1,10 @@
 # This script is to separate recallability groups by different scores and measures.
 # All the outputs are saved at: outputs/data_analysis/recallability_groups
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import os
 import glob
@@ -110,7 +114,7 @@ def summarize_group_counts(folder_path):
 
 def main():
     # 1. 改为读取你刚才生成的特征提取结果 CSV
-    input_csv = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/features_idt/features_matched_idt.csv'
+    input_csv = OUTPUTS_DIR + '/gaze_learn_processing/features_idt/features_matched_idt.csv'
 
     # 2. 定义你想分析的列名 (注意这里要匹配 features_matched.csv 里的下划线命名)
     score_names = ['Totale_verbale_score', 'score_hard', 'score_medium', 'score_easy']
@@ -136,7 +140,7 @@ def main():
                 df_recall_groups = get_recallability_df(df_features, score_to_use=s, rule=current_rule)
 
                 # 保存结果
-                output_path = f'/outputs/data_analysis/recallability_groups_idt/'
+                output_path = OUTPUTS_DIR + f'/data_analysis/recallability_groups_idt/'
                 os.makedirs(output_path, exist_ok=True)
 
                 filename = f'group_by_{s.lower()}_{current_rule}.csv'
@@ -147,7 +151,7 @@ def main():
         print(f"❌ 找不到特征文件: {input_csv}")
 
     # --- 执行统计 ---
-    output_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/recallability_groups_idt/'
+    output_folder = OUTPUTS_DIR + '/data_analysis/recallability_groups_idt/'
     summary_table = summarize_group_counts(output_folder)
 
     # 打印结果

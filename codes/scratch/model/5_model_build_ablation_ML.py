@@ -3,6 +3,10 @@ Reads each model's best full-feature configuration from the original results CSV
 Matches original model_build.py split, CV, and XGBoost class-weight logic.
 Uses the same participant-level outer split for all 15 model/feature conditions.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import os, warnings
 import numpy as np
 import pandas as pd
@@ -20,7 +24,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 # ---- Edit these paths/settings if needed ----
 BUFFER_S = 1.0
 MODALITY = "ccf_feature_haar"
-BASE_DIR = "/outputs/model"
+BASE_DIR = OUTPUTS_DIR + "/model"
 DATA_PATH = os.path.join(BASE_DIR, "data_prep", MODALITY, f"master_prediction_data_{BUFFER_S}.csv")
 RESULTS_PATH = os.path.join(BASE_DIR, "results", MODALITY, f"buf{BUFFER_S}_tuning", "detailed_model_comparison_tuned.csv")
 SAVE_DIR = os.path.join(BASE_DIR, "results", MODALITY, f"buf{BUFFER_S}_ablation_ml")

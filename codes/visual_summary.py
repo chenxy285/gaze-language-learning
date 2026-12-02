@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
@@ -56,7 +60,7 @@ df_buffer = pd.DataFrame(
     ]
 )
 # ========= 修改这里 ==========
-save_dir = "/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/summary_figures"
+save_dir = OUTPUTS_DIR + "/summary_figures"
 os.makedirs(save_dir, exist_ok=True)
 
 plot_settings = {

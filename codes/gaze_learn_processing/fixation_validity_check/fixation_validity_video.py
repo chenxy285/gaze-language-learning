@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import cv2
 import numpy as np
 import pandas as pd
@@ -8,8 +12,8 @@ from tqdm import tqdm
 # Paths
 # =========================================================
 
-VIDEO_PATH = "/Users/chenxinyu/Documents/Leuven/MAI/thesis/data/Video's Gaze/Kasteel_Complex_GOED.mp4"
-CSV_PATH = "/outputs/gaze_learn_processing/gaze_cleaned/Masterproef_Logopedie Recording101_cleaned.csv"
+VIDEO_PATH = THESIS_DIR + "/data/Video's Gaze/Kasteel_Complex_GOED.mp4"
+CSV_PATH = OUTPUTS_DIR + "/gaze_learn_processing/gaze_cleaned/Masterproef_Logopedie Recording101_cleaned.csv"
 OUTPUT_PATH = "../../Recording101_fixation_debug.mp4"
 
 # =========================================================

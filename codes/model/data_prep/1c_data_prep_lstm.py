@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -32,7 +36,7 @@ print("===================================\n")
 # ==========================================
 
 BASE_OUT_DIR = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model/"
     "data_prep_lstm"
 )
@@ -50,43 +54,43 @@ OUT_DIR = os.path.join(
 # ==========================================
 
 PATH_HAAR_STAT = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/AOI_analysis/"
     "haar_statistical_report.csv"
 )
 
 PATH_GAZE_STAT = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/data_analysis/"
     "features_statistical_report.csv"
 )
 
 PATH_CCF_STAT = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/time_series_analysis/"
     "ccf_statistical_report.csv"
 )
 
 PATH_HAAR_RAW = (
-    f"/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + f"/"
     f"thesis_codes/outputs/AOI_analysis/"
     f"haar/haar_summary_{BUFFER_S}.csv"
 )
 
 PATH_GAZE_RAW = (
-    f"/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + f"/"
     f"thesis_codes/outputs/gaze_learn_processing/features/"
     f"gesture_features_matched_{BUFFER_S}.csv"
 )
 
 PATH_CCF_RAW = (
-    f"/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + f"/"
     f"thesis_codes/outputs/time_series_analysis/"
     f"ccf_results/ccf_results_buffer_{BUFFER_S}.csv"
 )
 
 DIR_GROUPS = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/data_analysis/"
     "recallability_groups"
 )

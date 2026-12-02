@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -7,7 +11,7 @@ import os
 # 1. Load raw Tobii data
 # ============================================================
 
-FILE = "/Users/chenxinyu/Documents/Leuven/MAI/thesis/data/Raw data final - gaze/Data export - Masterproef_Logopedie/Masterproef_Logopedie Recording101.xlsx"
+FILE = THESIS_DIR + "/data/Raw data final - gaze/Data export - Masterproef_Logopedie/Masterproef_Logopedie Recording101.xlsx"
 
 df = pd.read_excel(FILE)
 
@@ -233,7 +237,7 @@ for window_start in window_starts:
     plt.tight_layout()
 
     OUTPUT_FOLDER = (
-        "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+        THESIS_DIR + "/"
         "thesis_codes/outputs/fixation_validity_check/Recording101_velocity"
     )
 

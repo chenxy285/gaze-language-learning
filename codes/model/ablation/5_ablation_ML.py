@@ -4,6 +4,10 @@ Uses the saved participant split manifest, selected full-model configurations,
 the same grouped CV, scaling, class-weight logic, and threshold procedure.
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import os
 import warnings
 import numpy as np
@@ -28,7 +32,7 @@ BUFFER_S = 1.0
 MODALITY = "ccf_feature_haar"
 
 PROJECT_DIR = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model"
 )
 

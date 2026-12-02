@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 from pathlib import Path
 import pandas as pd
 
@@ -77,13 +81,13 @@ def data_clean_idt(df):
 def main():
 
     input_folder = Path(
-        "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+        THESIS_DIR + "/"
         "data/Raw data final - gaze/Data export - "
         "Masterproef_Logopedie"
     )
 
     output_folder = Path(
-        "/outputs/gaze_learn_processing/gaze_idt_input"
+        OUTPUTS_DIR + "/gaze_learn_processing/gaze_idt_input"
     )
 
     output_folder.mkdir(parents=True, exist_ok=True)

@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import seaborn as sns
@@ -152,8 +156,8 @@ if __name__ == '__main__':
     # ===============================
     # 路径配置（请确认与你的 HAAR 统计输出一致）
     # ===============================
-    HAAR_REPORT = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/haar_statistical_report.csv'
-    HAAR_INPUT_BASE = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/haar_by_group/'
-    HAAR_OUTPUT_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/visual/stats_test_plots/'
+    HAAR_REPORT = OUTPUTS_DIR + '/AOI_analysis/haar_statistical_report.csv'
+    HAAR_INPUT_BASE = OUTPUTS_DIR + '/AOI_analysis/haar_by_group/'
+    HAAR_OUTPUT_DIR = OUTPUTS_DIR + '/AOI_analysis/visual/stats_test_plots/'
 
     generate_haar_robust_plots(HAAR_REPORT, HAAR_INPUT_BASE, HAAR_OUTPUT_DIR)

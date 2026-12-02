@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import numpy as np
 import pandas as pd
 import os
@@ -7,15 +11,15 @@ import os
 # ===============================
 BUFFER_S = 1.0
 
-INPUT_FILE = f'/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/mapping_idt/fix_aoi_mapping_buffer_{BUFFER_S}.csv'
-OUTPUT_FILE = f'/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/haar_idt/haar_summary_{BUFFER_S}.csv'
+INPUT_FILE = OUTPUTS_DIR + f'/AOI_analysis/mapping_idt/fix_aoi_mapping_buffer_{BUFFER_S}.csv'
+OUTPUT_FILE = OUTPUTS_DIR + f'/AOI_analysis/haar_idt/haar_summary_{BUFFER_S}.csv'
 
 os.makedirs(
     os.path.dirname(OUTPUT_FILE),
     exist_ok=True
 )
 
-FULL_WINDOW_PATH = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
+FULL_WINDOW_PATH = OUTPUTS_DIR + '/gaze_learn_processing/recordings_with_scores_idt.parquet'
 
 # ===============================
 # ⭐ Ground truth: gesture windows

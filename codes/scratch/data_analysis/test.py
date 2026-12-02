@@ -1,7 +1,11 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 
 # --- 配置路径 ---
-REPORT_PATH = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_statistical_report.csv'
+REPORT_PATH = OUTPUTS_DIR + '/data_analysis/features_statistical_report.csv'
 
 # 读取报告
 df = pd.read_csv(REPORT_PATH)

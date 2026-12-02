@@ -18,6 +18,10 @@
 # by the corresponding original LSTM/GRU model script.
 # ============================================================
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import os
 import random
 import warnings
@@ -48,7 +52,7 @@ EPOCHS = 100
 LEARNING_RATE = 0.001
 
 PROJECT_ROOT = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes"
 )
 

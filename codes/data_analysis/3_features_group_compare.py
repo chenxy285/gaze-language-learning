@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -118,8 +122,8 @@ def run_global_stats(file_path):
 
 
 def main():
-    input_base = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_by_group/'
-    output_path = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_statistical_report.csv'
+    input_base = OUTPUTS_DIR + '/data_analysis/features_by_group/'
+    output_path = OUTPUTS_DIR + '/data_analysis/features_statistical_report.csv'
 
     all_files = glob.glob(os.path.join(input_base, "**", "compare_*.csv"), recursive=True)
     all_reports = []

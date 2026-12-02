@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import cv2
 import pandas as pd
 import numpy as np
@@ -6,10 +10,10 @@ import re
 from pathlib import Path
 
 # --- 1. 路径配置 ---
-MAPPING_CSV = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/mapping/fix_aoi_mapping_buffer_0.5.csv'
-SAPIENS_ROOT = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/sapiens/output/pose/sapiens_0.3b')
-FRAME_BASE_DIR = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/sapiens/input/gesture_frames/buffer_0.5')
-OUTPUT_VIDEO_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/visual/fixation_trace/'
+MAPPING_CSV = OUTPUTS_DIR + '/AOI_analysis/mapping/fix_aoi_mapping_buffer_0.5.csv'
+SAPIENS_ROOT = Path(THESIS_DIR + '/sapiens/output/pose/sapiens_0.3b')
+FRAME_BASE_DIR = Path(THESIS_DIR + '/sapiens/input/gesture_frames/buffer_0.5')
+OUTPUT_VIDEO_DIR = OUTPUTS_DIR + '/AOI_analysis/visual/fixation_trace/'
 
 # --- 2. 目标选择 ---
 TARGET_WORD = 'Viro'

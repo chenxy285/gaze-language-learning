@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -107,7 +111,7 @@ def main():
 
     # data input
     gaze_data_folder = Path(
-        '//Users/chenxinyu/Documents/Leuven/MAI/thesis/data/Raw data final - gaze/Data export - Masterproef_Logopedie')
+        THESIS_DIR + '/data/Raw data final - gaze/Data export - Masterproef_Logopedie')
     gaze_files = sorted(gaze_data_folder.rglob("*.parquet"))
 
     results = []
@@ -119,7 +123,7 @@ def main():
 
         # data cleaning
         df_cleaned = data_clean(df_gaze)
-        df_cleaned.to_parquet(f'/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/'
+        df_cleaned.to_parquet(OUTPUTS_DIR + f'/gaze_learn_processing/'
                               f'gaze_cleaned/{f.stem}_cleaned.parquet')
 
 

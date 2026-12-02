@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import THESIS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -93,14 +97,14 @@ feature_name_map = {
 # ==========================================
 
 DATA_PATH = (
-    f"/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + f"/"
     f"thesis_codes/outputs/model/data_prep/"
     f"{MODALITY}/"
     f"master_prediction_data_{BUFFER_S}.csv"
 )
 
 SAVE_DIR = (
-    f"/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + f"/"
     f"thesis_codes/outputs/model/results/"
     f"{MODALITY}/ml_full/"
     f"buf{BUFFER_S}_tuning"
@@ -155,13 +159,13 @@ print(
 # Run this ML script first; the LSTM script reuses the saved manifest.
 
 SPLIT_PATH = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model/participant_split_buf"
     f"{BUFFER_S}.csv"
 )
 
 LSTM_DATA_PATH = (
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
+    THESIS_DIR + "/"
     "thesis_codes/outputs/model/data_prep_lstm/"
     f"{MODALITY}/master_lstm_full_info_{BUFFER_S}.csv"
 )

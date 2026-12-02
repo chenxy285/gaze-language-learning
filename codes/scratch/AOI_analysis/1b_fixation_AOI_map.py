@@ -1,6 +1,10 @@
 # This script is to map fixations onto AOI bboxes.
 # Each fixation will be attached with a label (hand/head/body/background).
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR, THESIS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -9,9 +13,9 @@ import glob
 from pathlib import Path
 
 # --- 路径与全局配置 ---
-FIX_LOC_DIR = '/outputs/gaze_learn_processing/fix_locations_idt/'
-SAPIENS_ROOT = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/sapiens/output/pose/sapiens_0.3b')
-OUTPUT_DIR = '/outputs/AOI_analysis/mapping_idt/'
+FIX_LOC_DIR = OUTPUTS_DIR + '/gaze_learn_processing/fix_locations_idt/'
+SAPIENS_ROOT = Path(THESIS_DIR + '/sapiens/output/pose/sapiens_0.3b')
+OUTPUT_DIR = OUTPUTS_DIR + '/AOI_analysis/mapping_idt/'
 
 # 视频原始参数
 FPS = 29.97002997002997
@@ -67,7 +71,7 @@ def main():
     fix_files = glob.glob(os.path.join(FIX_LOC_DIR, "fix_locations_buffer_*.csv"))
 
     # 加载原始大表以获取 Video_Start_TS 用于对齐
-    raw_path = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
+    raw_path = OUTPUTS_DIR + '/gaze_learn_processing/recordings_with_scores_idt.parquet'
     print("📖 正在读取原始数据以提取视频开始时间...")
     df_raw = pd.read_parquet(raw_path, columns=['File_name', 'Video_Start_TS']).drop_duplicates()
     v_start_map = df_raw.set_index('File_name')['Video_Start_TS'].to_dict()

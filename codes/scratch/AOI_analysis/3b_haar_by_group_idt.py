@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import os
 import glob
@@ -108,8 +112,8 @@ def main():
     # ===============================
     # 路径
     # ===============================
-    group_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/recallability_groups_idt/'
-    output_base_folder = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/haar_by_group_idt/'
+    group_folder = OUTPUTS_DIR + '/data_analysis/recallability_groups_idt/'
+    output_base_folder = OUTPUTS_DIR + '/AOI_analysis/haar_by_group_idt/'
 
     os.makedirs(output_base_folder, exist_ok=True)
 
@@ -117,7 +121,7 @@ def main():
     # AOI 文件（不同 buffer）
     # ===============================
     haar_files = glob.glob(
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/AOI_analysis/haar_idt/haar_summary_*.csv'
+        OUTPUTS_DIR + '/AOI_analysis/haar_idt/haar_summary_*.csv'
     )
 
     group_files = glob.glob(os.path.join(group_folder, "group_by_*.csv"))

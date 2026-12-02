@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "config.py").exists())))
+from config import OUTPUTS_DIR  # noqa: E402
 import pandas as pd
 import numpy as np
 import os
@@ -63,8 +67,8 @@ def get_raw_fixations(df_window):
 
 
 def main():
-    input_path = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
-    output_dir = '/outputs/gaze_learn_processing/fix_locations_idt/'
+    input_path = OUTPUTS_DIR + '/gaze_learn_processing/recordings_with_scores_idt.parquet'
+    output_dir = OUTPUTS_DIR + '/gaze_learn_processing/fix_locations_idt/'
 
     # os.makedirs(
     #     output_dir,
