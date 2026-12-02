@@ -1,12 +1,12 @@
 # Gaze, gesture and word learning — thesis analysis code
 
-Master's thesis code (KU Leuven, MAI). Children watched storytelling videos
+Master's thesis code (KU Leuven, Advanced Master in Artificial Intelligence). Children watched storytelling videos
 (`stad`, `kasteel`, `piraat`; `complex` and `simpel` conditions) in which novel
 words were introduced together with gestures. This code relates their
 eye-tracking behaviour around those gestures to whether they later recalled the
 words, through group statistics and predictive models (tree-based ML, LSTM, GRU).
 
-**Thesis:** [full text (KU Leuven repository)](https://repository.teneo.libis.be/delivery/DeliveryManagerServlet?dps_pid=IE98668054)
+**Thesis:** [AI for Predicting Children's Language Learning](https://repository.teneo.libis.be/delivery/DeliveryManagerServlet?dps_pid=IE98668054)
 
 ## Setup
 
