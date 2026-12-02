@@ -104,7 +104,7 @@ def features_extract(df):
 
 
 def main():
-    input_path = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
+    input_path = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
     df_all = pd.read_parquet(input_path)
 
     BUFFER_S = 1.0

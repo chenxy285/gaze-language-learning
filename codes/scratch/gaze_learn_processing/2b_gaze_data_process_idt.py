@@ -83,9 +83,7 @@ def main():
     )
 
     output_folder = Path(
-        "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
-        "thesis_codes/outputs/gaze_learn_processing/"
-        "gaze_idt_input"
+        "/outputs/gaze_learn_processing/gaze_idt_input"
     )
 
     output_folder.mkdir(parents=True, exist_ok=True)

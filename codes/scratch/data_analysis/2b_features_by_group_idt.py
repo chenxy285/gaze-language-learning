@@ -93,7 +93,7 @@ def main():
 
     # 加载全视频特征表 (固定的)
     df_features_full = pd.read_csv(
-        '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/features_idt/features_matched_idt.csv')
+        '/outputs/gaze_learn_processing/features_idt/features_matched_idt.csv')
 
     # 获取所有不同 buffer 的手势特征文件
     gesture_feat_files = glob.glob(

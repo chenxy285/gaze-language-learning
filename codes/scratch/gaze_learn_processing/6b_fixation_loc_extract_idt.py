@@ -63,8 +63,8 @@ def get_raw_fixations(df_window):
 
 
 def main():
-    input_path = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
-    output_dir = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/fix_locations_idt/'
+    input_path = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
+    output_dir = '/outputs/gaze_learn_processing/fix_locations_idt/'
 
     # os.makedirs(
     #     output_dir,

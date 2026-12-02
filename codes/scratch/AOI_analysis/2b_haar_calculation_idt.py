@@ -15,7 +15,7 @@ os.makedirs(
     exist_ok=True
 )
 
-FULL_WINDOW_PATH = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
+FULL_WINDOW_PATH = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
 
 # ===============================
 # ⭐ Ground truth: gesture windows

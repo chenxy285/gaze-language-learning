@@ -120,10 +120,10 @@ from pathlib import Path
 # ==========================================
 # 1. 路径与全局配置
 # ==========================================
-FIX_LOC_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/fix_locations_idt/'
+FIX_LOC_DIR = '/outputs/gaze_learn_processing/fix_locations_idt/'
 SAPIENS_ROOT = Path('/Users/chenxinyu/Documents/Leuven/MAI/thesis/sapiens/output/pose/sapiens_0.3b')
-TS_MAPPING_OUTPUT_DIR = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/time_series_analysis/sequences_idt/'
-RAW_PATH = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
+TS_MAPPING_OUTPUT_DIR = '/outputs/time_series_analysis/sequences_idt/'
+RAW_PATH = '/outputs/gaze_learn_processing/recordings_with_scores_idt.parquet'
 
 FPS = 29.97002997002997
 FRAME_STRIDE = 1

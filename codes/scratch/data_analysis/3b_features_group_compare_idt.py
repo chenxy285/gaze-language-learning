@@ -119,7 +119,7 @@ def run_global_stats(file_path):
 
 def main():
     input_base = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_by_group_idt/'
-    output_path = '/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/features_statistical_report_idt.csv'
+    output_path = '/outputs/data_analysis/features_statistical_report_idt.csv'
 
     all_files = glob.glob(os.path.join(input_base, "**", "compare_*.csv"), recursive=True)
     all_reports = []

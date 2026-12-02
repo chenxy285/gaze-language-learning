@@ -11,15 +11,11 @@ import pymovements as pm
 # =====================================================
 
 INPUT_FOLDER = Path(
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
-    "thesis_codes/outputs/gaze_learn_processing/"
-    "gaze_idt_input"
+    "/outputs/gaze_learn_processing/gaze_idt_input"
 )
 
 OUTPUT_FOLDER = Path(
-    "/Users/chenxinyu/Documents/Leuven/MAI/thesis/"
-    "thesis_codes/outputs/gaze_learn_processing/"
-    "gaze_idt"
+    "/outputs/gaze_learn_processing/gaze_idt"
 )
 
 

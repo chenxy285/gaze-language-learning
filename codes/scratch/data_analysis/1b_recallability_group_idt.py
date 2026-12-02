@@ -136,7 +136,7 @@ def main():
                 df_recall_groups = get_recallability_df(df_features, score_to_use=s, rule=current_rule)
 
                 # 保存结果
-                output_path = f'/Users/chenxinyu/Documents/Leuven/MAI/thesis/thesis_codes/outputs/data_analysis/recallability_groups_idt/'
+                output_path = f'/outputs/data_analysis/recallability_groups_idt/'
                 os.makedirs(output_path, exist_ok=True)
 
                 filename = f'group_by_{s.lower()}_{current_rule}.csv'
