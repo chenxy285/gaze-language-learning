@@ -1,0 +1,31 @@
+# Python 3.14
+# Versions pinned to the project's .venv
+
+# Data handling
+numpy==2.4.3
+pandas==3.0.1
+polars==1.44.2
+pyarrow==23.0.1        # parquet I/O
+openpyxl==3.1.5        # reading learning_data.xlsx
+
+# Eye-tracking
+pymovements==0.28.0    # I-DT fixation detection
+
+# Statistics
+scipy==1.17.1
+statsmodels==0.14.6
+
+# Machine learning
+scikit-learn==1.8.0
+xgboost==3.2.0
+lightgbm==4.6.0
+torch==2.11.0          # LSTM / GRU
+
+# Visualisation
+matplotlib==3.10.8
+seaborn==0.13.2
+tqdm==4.70.1
+
+# Only needed for video-overlay scripts (AOI_analysis/visual_fixtaion_trace.py,
+# fixation_validity_check/fixation_validity_video.py). Not installed in .venv.
+opencv-python
